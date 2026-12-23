@@ -1,0 +1,17 @@
+{
+  "services": {
+    "1": {
+      "url": "https://yandex.ru/maps/org/zashchita_pro_rf/111687432126/reviews/?ll=39.773070%2C54.606096&z=14"
+    },
+    "2": {
+      "url": "https://www.google.com/maps/place/Защита-про.РФ/@54.605911,39.7740783,17z/data=!3m1!4b1!4m6!3m5!1s0x4149e11a089ab829:0xd3d2b8eb0a2cbd11!8m2!3d54.605911!4d39.7740783!16s%2Fg%2F11jlx7j8j_?hl=ru&entry=ttu&g_ep=EgoyMDI1MDcyMS4wIKXMDSoASAFQAw%3D%3D"
+    },
+    "3": {
+      "url": "https://2gis.ru/ryazan/firm/70000001042989178/tab/reviews"
+    },
+    "13": {
+      "url": "https://www.avito.ru/brands/fd610910a3a25cea1f00be9eae377bbc/all/remont_i_stroitelstvo?sellerId=4d08a523eb27703ba130549a5923314c"
+    }
+  },
+  "reviews": []
+}

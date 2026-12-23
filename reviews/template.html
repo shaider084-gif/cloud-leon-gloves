@@ -1,0 +1,48 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Отзывы о Защита-про.рф</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#171923;font:15px/1.45 Arial,sans-serif}main{max-width:1300px;margin:auto;background:#e7e7e7;padding:20px;border-radius:20px}
+header,nav,footer,.person{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:white;padding:20px;border-radius:20px}strong{font-size:23px}i{color:#fac816;font:22px Arial}button,a{font:inherit;color:inherit;cursor:pointer}button{border:none;border-radius:10px;padding:10px 15px;background:white}button[aria-pressed=true],#leave{background:#ff3838;color:white}#leave{margin-left:auto;font-weight:bold}nav,footer{margin-top:16px;justify-content:center}section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}article{padding:18px;background:white;border-radius:10px;overflow-wrap:anywhere}b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}em{background:#f5f5f7;border-radius:50%;width:36px;text-align:center;font: bold 17px/36px Arial}small{color:#636775}p{white-space:pre-line}article p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;height:4.35em}article button{padding:0;text-decoration:underline}article a{float:right;color:#555}dialog{border:none;border-radius:16px;width:min(480px,95vw);overflow-wrap:anywhere}dialog::backdrop{background:#050c2666}dialog a{display:block;padding:10px}dialog button,footer button{background:#555969;color:white}footer button:disabled{opacity:.35}
+@media(max-width:980px){section{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){section{grid-template-columns:100%}main{padding:10px}#leave{width:100%}nav{gap:5px}nav button{padding:7px}}
+</style>
+<main><header><strong>Защита-про.рф</strong><strong id="score"></strong><i>★★★★★</i><span id="total"></span><button id="leave">Оставить отзыв</button></header><nav></nav><section></section><footer><button id="prev" aria-label="Назад">❮</button><span aria-live="polite"></span><button id="next" aria-label="Вперёд">❯</button></footer></main>
+<dialog><div></div><form method="dialog"><button>Закрыть</button></form></dialog>
+<script>
+const {sites,links,rows,rating}=/*DATA*/
+const q=s=>document.querySelector(s)
+function add(parent,tag,text){
+ const e=document.createElement(tag);e.textContent=text;parent.append(e);return e
+}
+function link(parent,k){
+ const a=add(parent,'a',sites[k]);a.href=links[k];a.target='_blank';a.rel='noopener noreferrer'
+}
+function modal(r){
+ const d=q('dialog div');d.replaceChildren()
+ add(d,'strong',r?r.name:'Выберите площадку')
+ if(r){add(d,'p',r.text);link(d,r.k)}else Object.keys(sites).forEach(k=>link(d,k))
+ q('dialog').showModal()
+}
+q('#score').textContent=rating
+q('#total').textContent='Отзывов в подборке — '+rows.length
+q('#leave').onclick=()=>modal()
+let page=0,filter='0'
+for(const [k,v] of Object.entries({0:'Все',...sites})){
+ const b=add(q('nav'),'button',v);b.value=k;b.onclick=()=>{filter=k;page=0;render()}
+}
+function render(){
+ for(const b of q('nav').children)b.setAttribute('aria-pressed',String(b.value===filter))
+ const list=rows.filter(r=>filter==='0'||r.k==filter),size=innerWidth<=560?2:innerWidth<=980?4:8
+ const pages=Math.ceil(list.length/size)
+ page=Math.max(0,Math.min(page,pages-1))
+ q('section').replaceChildren()
+ for(const r of list.slice(page*size,(page+1)*size)){
+ const c=add(q('section'),'article',''),h=add(c,'div','');h.className='person'
+ add(h,'em',r.name[0]);add(h,'b',r.name);add(h,'small',r.date)
+ add(c,'i','★'.repeat(r.stars));add(c,'p',r.text)
+ add(c,'button','Читать целиком').onclick=()=>modal(r);link(c,r.k)
+ }
+ q('footer span').textContent=(page+1)+' / '+pages
+ q('#prev').disabled=!page;q('#next').disabled=page+1>=pages
+}
+q('#prev').onclick=()=>{page--;render()};q('#next').onclick=()=>{page++;render()}
+addEventListener('resize',render);render()
+</script></html>
